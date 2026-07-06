@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { ref, onValue, push, get } from "firebase/database";
 import { db, auth } from "../firebase";
 import Navbar from "../components/Navbar";
@@ -86,108 +86,100 @@ function PatientDashboard() {
   };
 
   return (
-    <div style={{ fontFamily: "Arial", background: "#f7fbff", minHeight: "100vh" }}>
+    <div className="hero-shell">
       <Navbar title="Patient Dashboard" />
 
-      <div style={{ padding: "40px", maxWidth: "1200px", margin: "0 auto" }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "24px" }}>
+      <div className="page-container">
+        <div className="page-header">
           <div>
-            <h2 style={{ margin: 0, color: "#1976d2" }}>Welcome Patient</h2>
-            <p style={{ margin: "6px 0 0", color: "#555" }}>Patient ID: {patientId || "Loading..."}</p>
+            <p className="page-subtitle">Track your queue, prescriptions, and orders in one place.</p>
+            <h1 className="page-title">Hello, Patient</h1>
           </div>
-          <button onClick={() => navigate("/booking")} style={{ padding: "12px 20px", backgroundColor: "#1976d2", color: "white", border: "none", borderRadius: "8px", cursor: "pointer" }}>
+          <button className="btn-secondary" onClick={() => navigate("/booking")} type="button">
             New OPD
           </button>
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))", gap: "16px", marginBottom: "24px" }}>
-          <div style={{ background: "#e8f4ff", padding: "18px", borderRadius: "12px" }}>
-            <h4 style={{ margin: "0 0 8px" }}>Patient ID</h4>
-            <p style={{ margin: 0, fontWeight: "bold" }}>{patientId || "Loading..."}</p>
+        <div className="info-grid">
+          <div className="info-card">
+            <strong>Patient ID</strong>
+            <p>{patientId || "Loading..."}</p>
           </div>
-          <div style={{ background: "#fff8e1", padding: "18px", borderRadius: "12px" }}>
-            <h4 style={{ margin: "0 0 8px" }}>Current Token</h4>
-            <p style={{ margin: 0, fontWeight: "bold" }}>{queueInfo.currentToken || "—"}</p>
+          <div className="info-card">
+            <strong>Current Token</strong>
+            <p>{queueInfo.currentToken || "—"}</p>
           </div>
-          <div style={{ background: "#e8f5e9", padding: "18px", borderRadius: "12px" }}>
-            <h4 style={{ margin: "0 0 8px" }}>Your Token</h4>
-            <p style={{ margin: 0, fontWeight: "bold" }}>{queueInfo.yourToken || "—"}</p>
+          <div className="info-card">
+            <strong>Your Token</strong>
+            <p>{queueInfo.yourToken || "—"}</p>
           </div>
-          <div style={{ background: "#f3e5f5", padding: "18px", borderRadius: "12px" }}>
-            <h4 style={{ margin: "0 0 8px" }}>Patients Ahead</h4>
-            <p style={{ margin: 0, fontWeight: "bold" }}>{queueInfo.patientsAhead}</p>
+          <div className="info-card">
+            <strong>Patients Ahead</strong>
+            <p>{queueInfo.patientsAhead}</p>
           </div>
         </div>
 
-        <div style={{ background: "white", padding: "24px", borderRadius: "16px", boxShadow: "0 4px 16px rgba(0,0,0,0.06)", marginBottom: "24px" }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <h3 style={{ margin: 0 }}>Appointment History</h3>
-            <button onClick={() => navigate("/queue")} style={{ padding: "8px 14px", border: "none", borderRadius: "8px", background: "#1976d2", color: "white", cursor: "pointer" }}>Track Queue</button>
-          </div>
-
-          {appointments.length === 0 ? (
-            <p style={{ color: "#666", marginTop: "12px" }}>No appointments yet.</p>
-          ) : (
-            appointments.map((appointment) => (
-              <div key={appointment.id} style={{ background: "#f8fbff", padding: "14px", borderRadius: "10px", marginTop: "12px", border: "1px solid #e0ecff" }}>
-                <p><strong>Patient:</strong> {appointment.patientName || appointment.name}</p>
-                <p><strong>Disease:</strong> {appointment.disease}</p>
-                <p><strong>Status:</strong> {appointment.status || "Waiting"}</p>
-                <p><strong>Token:</strong> {appointment.token}</p>
+        <div className="dashboard-grid">
+          <section className="dashboard-panel">
+            <div className="page-header tight">
+              <div>
+                <h3 className="subheading">Appointment History</h3>
               </div>
-            ))
-          )}
-        </div>
+              <button className="btn-secondary" onClick={() => navigate("/queue")} type="button">
+                Track Queue
+              </button>
+            </div>
 
-        <div style={{ background: "white", padding: "24px", borderRadius: "16px", boxShadow: "0 4px 16px rgba(0,0,0,0.06)", marginBottom: "24px" }}>
-          <h3 style={{ marginTop: 0 }}>Latest / Previous Prescriptions</h3>
-          {prescriptions.length === 0 ? (
-            <p style={{ color: "#666" }}>No prescriptions yet.</p>
-          ) : (
-            prescriptions.map((prescription) => {
-              const alreadyOrdered = orders.some((order) => order.prescriptionId === prescription.id);
-              return (
-                <div key={prescription.id} style={{ background: "#f8fbff", padding: "14px", borderRadius: "10px", marginTop: "12px", border: "1px solid #e0ecff" }}>
-                  <p><strong>Medicine:</strong> {prescription.medicine}</p>
-                  <p><strong>Dosage:</strong> {prescription.dosage}</p>
-                  <p><strong>Doctor Notes:</strong> {prescription.notes}</p>
-                  <button
-                    onClick={() => orderMedicine(prescription)}
-                    disabled={alreadyOrdered}
-                    style={{
-                      marginTop: "10px",
-                      padding: "8px 14px",
-                      background: alreadyOrdered ? "#9e9e9e" : "#4caf50",
-                      color: "white",
-                      border: "none",
-                      borderRadius: "8px",
-                      cursor: alreadyOrdered ? "not-allowed" : "pointer"
-                    }}
-                  >
-                    {alreadyOrdered ? "Already Ordered" : "Order Medicine"}
-                  </button>
+            {appointments.length === 0 ? (
+              <p>No appointments yet.</p>
+            ) : (
+              appointments.map((appointment) => (
+                <div key={appointment.id} className="order-card">
+                  <p><strong>Patient:</strong> {appointment.patientName || appointment.name}</p>
+                  <p><strong>Disease:</strong> {appointment.disease}</p>
+                  <p><strong>Status:</strong> {appointment.status || "Waiting"}</p>
+                  <p><strong>Token:</strong> {appointment.token}</p>
                 </div>
-              );
-            })
-          )}
+              ))
+            )}
+          </section>
+
+          <section className="dashboard-panel">
+            <h3 className="subheading">Latest Prescriptions</h3>
+            {prescriptions.length === 0 ? (
+              <p>No prescriptions yet.</p>
+            ) : (
+              prescriptions.map((prescription) => {
+                const alreadyOrdered = orders.some((order) => order.prescriptionId === prescription.id);
+                return (
+                  <div key={prescription.id} className="order-card">
+                    <p><strong>Medicine:</strong> {prescription.medicine}</p>
+                    <p><strong>Dosage:</strong> {prescription.dosage}</p>
+                    <p><strong>Doctor Notes:</strong> {prescription.notes}</p>
+                    <button
+                      onClick={() => orderMedicine(prescription)}
+                      disabled={alreadyOrdered}
+                      className="btn-secondary"
+                      type="button"
+                    >
+                      {alreadyOrdered ? "Already Ordered" : "Order Medicine"}
+                    </button>
+                  </div>
+                );
+              })
+            )}
+          </section>
         </div>
 
-        <div style={{ background: "white", padding: "24px", borderRadius: "16px", boxShadow: "0 4px 16px rgba(0,0,0,0.06)" }}>
-          <h3 style={{ marginTop: 0 }}>Medicine Orders</h3>
+        <div className="dashboard-panel">
+          <h3 className="subheading">Medicine Orders</h3>
           {orders.length === 0 ? (
-            <p style={{ color: "#666" }}>No orders placed.</p>
+            <p>No orders placed.</p>
           ) : (
             orders.map((order) => {
               const status = order.status || "Pending";
-              const cardBackground =
-                status === "Delivered"
-                  ? "#e8f5e9"
-                  : status === "Ready"
-                  ? "#fffde7"
-                  : "#fff8e1";
-
               return (
-                <div key={order.id} style={{ background: cardBackground, padding: "14px", borderRadius: "10px", marginTop: "12px" }}>
+                <div key={order.id} className={`order-card ${status === "Delivered" ? "status-delivered" : status === "Ready" ? "status-ready" : "status-pending"}`}>
                   <p><strong>Medicine:</strong> {order.medicine}</p>
                   <p><strong>Dosage:</strong> {order.dosage}</p>
                   <p><strong>Status:</strong> {status}</p>

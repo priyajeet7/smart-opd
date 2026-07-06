@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { ref, get, onValue } from "firebase/database";
 import { db, auth } from "../firebase";
@@ -58,13 +58,18 @@ function QueueTracking() {
   }, []);
 
   return (
-    <div style={{ fontFamily: "Arial", background: "#f7fbff", minHeight: "100vh" }}>
+    <div className="hero-shell">
       <Navbar title="Queue Tracking" />
 
-      <div style={{ padding: "40px", textAlign: "center" }}>
-        <h2 style={{ color: "#1976d2" }}>Live Queue Tracking</h2>
+      <div className="page-container">
+        <div className="page-header centered">
+          <div>
+            <p className="page-subtitle">Stay updated with the live token system and your queue position.</p>
+            <h1 className="page-title">Queue Tracking</h1>
+          </div>
+        </div>
 
-        <div style={{ marginTop: "24px", background: "white", padding: "30px", borderRadius: "16px", boxShadow: "0 8px 24px rgba(0,0,0,0.08)", display: "inline-block", minWidth: "320px" }}>
+        <div className="track-card">
           <p><strong>Date:</strong> {queueData.date}</p>
           <p><strong>Patient:</strong> {queueData.patientName}</p>
           <p><strong>Age:</strong> {queueData.age}</p>
@@ -73,7 +78,7 @@ function QueueTracking() {
           <p><strong>Your Token:</strong> {queueData.token || "—"}</p>
           <p><strong>Patients Ahead:</strong> {queueData.patientsAhead}</p>
 
-          <h1 style={{ fontSize: "60px", color: "#1976d2", margin: "20px 0 0" }}>{queueData.token || "—"}</h1>
+          <div className="token-display">{queueData.token || "—"}</div>
         </div>
       </div>
     </div>

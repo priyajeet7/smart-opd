@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import "./App.css";
 
 import Home from "./pages/Home";
 import BookingPage from "./pages/BookingPage";
@@ -13,9 +14,10 @@ import ProtectedRoute from "./components/ProtectedRoute";
 
 function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Login />} />
+    <div className="app-shell">
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Login />} />
         <Route path="/home" element={<Home />} />
 
         <Route
@@ -77,6 +79,7 @@ function App() {
         <Route path="/login" element={<Login />} />
       </Routes>
     </BrowserRouter>
+    </div>
   );
 }
 

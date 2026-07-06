@@ -1,29 +1,24 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { ref, push } from "firebase/database";
 import { db } from "../firebase";
+import Navbar from "../components/Navbar";
 
 function PrescriptionPage() {
-
   const [patientName, setPatientName] = useState("");
   const [medicine, setMedicine] = useState("");
   const [dosage, setDosage] = useState("");
   const [notes, setNotes] = useState("");
 
   const savePrescription = async () => {
-
-    await push(
-      ref(db, "prescriptions"),
-      {
-        patientName,
-        medicine,
-        dosage,
-        notes,
-        createdAt: Date.now()
-      }
-    );
+    await push(ref(db, "prescriptions"), {
+      patientName,
+      medicine,
+      dosage,
+      notes,
+      createdAt: Date.now()
+    });
 
     alert("Prescription Saved Successfully");
-
     setPatientName("");
     setMedicine("");
     setDosage("");
@@ -31,76 +26,59 @@ function PrescriptionPage() {
   };
 
   return (
-    <div
-      style={{
-        padding: "40px",
-        fontFamily: "Arial"
-      }}
-    >
-      <h1>Digital Prescription</h1>
+    <div className="hero-shell">
+      <Navbar title="Prescription" />
 
-      <input
-        type="text"
-        placeholder="Patient Name"
-        value={patientName}
-        onChange={(e) => setPatientName(e.target.value)}
-        style={{
-          display: "block",
-          marginTop: "20px",
-          padding: "10px",
-          width: "300px"
-        }}
-      />
+      <div className="page-container">
+        <div className="page-card page-card-wide">
+          <div className="page-header">
+            <div>
+              <p className="page-subtitle">Create a clean digital prescription in seconds.</p>
+              <h2 className="section-title">Digital Prescription</h2>
+            </div>
+          </div>
 
-      <input
-        type="text"
-        placeholder="Medicine Name"
-        value={medicine}
-        onChange={(e) => setMedicine(e.target.value)}
-        style={{
-          display: "block",
-          marginTop: "15px",
-          padding: "10px",
-          width: "300px"
-        }}
-      />
+          <div className="form-grid">
+            <input
+              type="text"
+              placeholder="Patient Name"
+              value={patientName}
+              onChange={(e) => setPatientName(e.target.value)}
+              className="input-field"
+            />
 
-      <input
-        type="text"
-        placeholder="Dosage"
-        value={dosage}
-        onChange={(e) => setDosage(e.target.value)}
-        style={{
-          display: "block",
-          marginTop: "15px",
-          padding: "10px",
-          width: "300px"
-        }}
-      />
+            <input
+              type="text"
+              placeholder="Medicine Name"
+              value={medicine}
+              onChange={(e) => setMedicine(e.target.value)}
+              className="input-field"
+            />
 
-      <textarea
-        placeholder="Doctor Notes"
-        value={notes}
-        onChange={(e) => setNotes(e.target.value)}
-        style={{
-          display: "block",
-          marginTop: "15px",
-          padding: "10px",
-          width: "300px",
-          height: "100px"
-        }}
-      />
+            <input
+              type="text"
+              placeholder="Dosage"
+              value={dosage}
+              onChange={(e) => setDosage(e.target.value)}
+              className="input-field"
+            />
 
-      <button
-        onClick={savePrescription}
-        style={{
-          marginTop: "20px",
-          padding: "10px 20px",
-          cursor: "pointer"
-        }}
-      >
-        Save Prescription
-      </button>
+            <textarea
+              placeholder="Doctor Notes"
+              value={notes}
+              onChange={(e) => setNotes(e.target.value)}
+              className="textarea-field"
+              rows={5}
+            />
+          </div>
+
+          <div className="form-actions">
+            <button className="btn-primary" type="button" onClick={savePrescription}>
+              Save Prescription
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

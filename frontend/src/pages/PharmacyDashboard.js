@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { ref, onValue, update } from "firebase/database";
 import { db } from "../firebase";
 import Navbar from "../components/Navbar";
@@ -26,46 +26,46 @@ function PharmacyDashboard() {
   };
 
   return (
-    <div style={{ fontFamily: "Arial", background: "#f7fbff", minHeight: "100vh" }}>
+    <div className="hero-shell">
       <Navbar title="Pharmacy Dashboard" />
 
-      <div style={{ padding: "40px", maxWidth: "1000px", margin: "0 auto" }}>
-        <h2 style={{ color: "#1976d2" }}>Medicine Orders</h2>
+      <div className="page-container">
+        <div className="page-header">
+          <div>
+            <p className="page-subtitle">Process pharmacy orders with speed and clarity.</p>
+            <h1 className="page-title">Pharmacy Hub</h1>
+          </div>
+        </div>
 
-        {orders.length === 0 ? (
-          <p>No medicine orders.</p>
-        ) : (
-          orders.map((order) => {
-            const status = order.status || "Pending";
-            const cardStyle = {
-              background:
-                status === "Delivered"
-                  ? "#e8f5e9"
-                  : status === "Ready"
-                  ? "#fffde7"
-                  : "white",
-              padding: "20px",
-              marginTop: "20px",
-              borderRadius: "12px",
-              boxShadow: "0 4px 16px rgba(0,0,0,0.06)"
-            };
+        <div className="dashboard-grid">
+          {orders.length === 0 ? (
+            <div className="page-card page-card-wide">
+              <p>No medicine orders.</p>
+            </div>
+          ) : (
+            orders.map((order) => {
+              const status = order.status || "Pending";
+              return (
+                <div key={order.id} className={`order-card ${status === "Delivered" ? "status-delivered" : status === "Ready" ? "status-ready" : "status-pending"}`}>
+                  <p><strong>Patient:</strong> {order.patientName}</p>
+                  <p><strong>Patient ID:</strong> {order.patientId}</p>
+                  <p><strong>Medicine:</strong> {order.medicine}</p>
+                  <p><strong>Dosage:</strong> {order.dosage}</p>
+                  <p><strong>Status:</strong> {status}</p>
 
-            return (
-              <div key={order.id} style={cardStyle}>
-                <p><strong>Patient:</strong> {order.patientName}</p>
-                <p><strong>Patient ID:</strong> {order.patientId}</p>
-                <p><strong>Medicine:</strong> {order.medicine}</p>
-                <p><strong>Dosage:</strong> {order.dosage}</p>
-                <p><strong>Order Status:</strong> {status}</p>
-
-                <div style={{ marginTop: "10px" }}>
-                  <button onClick={() => updateOrderStatus(order.id, "Ready")} style={{ padding: "10px 14px", background: "#1976d2", color: "white", border: "none", borderRadius: "8px", cursor: "pointer" }}>Mark Ready</button>
-                  <button onClick={() => updateOrderStatus(order.id, "Delivered")} style={{ marginLeft: "10px", padding: "10px 14px", background: "#4caf50", color: "white", border: "none", borderRadius: "8px", cursor: "pointer" }}>Mark Delivered</button>
+                  <div className="form-actions button-group">
+                    <button className="btn-secondary" onClick={() => updateOrderStatus(order.id, "Ready")} type="button">
+                      Mark Ready
+                    </button>
+                    <button className="btn-primary" onClick={() => updateOrderStatus(order.id, "Delivered")} type="button">
+                      Mark Delivered
+                    </button>
+                  </div>
                 </div>
-              </div>
-            );
-          })
-        )}
+              );
+            })
+          )}
+        </div>
       </div>
     </div>
   );

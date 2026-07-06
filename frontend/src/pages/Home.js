@@ -1,67 +1,42 @@
-import { useNavigate } from "react-router-dom";
+﻿import { useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
 
 function Home() {
-    const navigate = useNavigate();
+  const navigate = useNavigate();
+
   return (
-    <div>
-      <Navbar />
+    <div className="hero-shell">
+      <Navbar title="Welcome" />
 
-      <div
-        style={{
-          minHeight: "calc(100vh - 70px)",
-          backgroundColor: "#eaf6ff",
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          fontFamily: "Arial"
-        }}
-      >
-        <div
-          style={{
-            textAlign: "center",
-            background: "white",
-            padding: "40px",
-            borderRadius: "15px",
-            boxShadow: "0 0 20px rgba(0,0,0,0.1)"
-          }}
-        >
-          <h1
-            style={{
-              color: "#0077cc",
-              fontSize: "48px"
-            }}
-          >
-            Smart OPD
-          </h1>
-
-          <p
-            style={{
-              fontSize: "20px",
-              marginTop: "10px",
-              color: "#444"
-            }}
-          >
-            AI Powered Hospital Management System
+      <section className="hero-card">
+        <div>
+          <h1 className="hero-title">Reimagine healthcare with Smart OPD</h1>
+          <p className="hero-subtitle">
+            Build trust, reduce wait times, and keep every appointment running like a modern healthcare startup.
+            Smart OPD delivers a clean patient experience, real-time queue tracking, and beautiful dashboards.
           </p>
 
-          <button
-  onClick={() => navigate("/booking")}
-  style={{
-    marginTop: "20px",
-    padding: "12px 24px",
-    backgroundColor: "#0077cc",
-    color: "white",
-    border: "none",
-    borderRadius: "8px",
-    fontSize: "16px",
-    cursor: "pointer"
-  }}
->
-  Book Appointment
-</button>
+          <div className="hero-actions">
+            <button className="btn-primary" onClick={() => navigate("/booking")}>Book Appointment</button>
+            <button className="btn-secondary" onClick={() => navigate("/login")}>Go to Login</button>
+          </div>
         </div>
-      </div>
+
+        <div className="feature-grid">
+          <div className="feature-card">
+            <h3>Fast patient flow</h3>
+            <p>Streamline check-ins, token allocation, and queue updates in one polished system.</p>
+          </div>
+          <div className="feature-card">
+            <h3>Data-driven decisions</h3>
+            <p>Monitor appointments, prescriptions, and medicine orders with dashboards designed for clarity.</p>
+          </div>
+          <div className="feature-card">
+            <h3>Modern experience</h3>
+            <p>Offer your staff and patients a startup-grade interface with clean visuals and smooth interactions.</p>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

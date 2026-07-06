@@ -17,7 +17,7 @@ function ProtectedRoute({ children }) {
   }, []);
 
   if (!authChecked) {
-    return <div style={{ padding: "40px" }}>Loading...</div>;
+    return <div className="page-loading">Loading...</div>;
   }
 
   if (!isAuthenticated) {

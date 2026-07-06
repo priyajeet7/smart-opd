@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { ref, onValue, push, get, update } from "firebase/database";
 import { db } from "../firebase";
 import Navbar from "../components/Navbar";
@@ -88,51 +88,78 @@ function DoctorDashboard() {
   };
 
   return (
-    <div style={{ fontFamily: "Arial", background: "#f7fbff", minHeight: "100vh" }}>
+    <div className="hero-shell">
       <Navbar title="Doctor Dashboard" />
 
-      <div style={{ padding: "40px", maxWidth: "1200px", margin: "0 auto" }}>
-        <h2 style={{ color: "#1976d2" }}>Today’s Queue</h2>
-        <p style={{ color: "#666" }}>Appointments are automatically sorted by token number.</p>
+      <div className="page-container">
+        <div className="page-header">
+          <div>
+            <p className="page-subtitle">Manage today’s queue, review patient details, and create prescriptions quickly.</p>
+            <h1 className="page-title">Doctor Control Room</h1>
+          </div>
+          <div className="status-pill status-live">Live Queue</div>
+        </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1.2fr", gap: "24px", marginTop: "20px" }}>
-          <div style={{ background: "white", padding: "20px", borderRadius: "16px", boxShadow: "0 4px 16px rgba(0,0,0,0.06)" }}>
-            <h3>Queue</h3>
+        <div className="dashboard-grid">
+          <section className="dashboard-panel">
+            <h3 className="subheading">Today’s Appointments</h3>
             {appointments.length === 0 ? (
               <p>No appointments for today.</p>
             ) : (
-              appointments.map((appointment) => (
-                <button key={appointment.id} onClick={() => selectPatient(appointment)} style={{ display: "block", width: "100%", textAlign: "left", padding: "12px", marginTop: "10px", border: selectedPatient?.id === appointment.id ? "2px solid #1976d2" : "1px solid #e0ecff", borderRadius: "10px", background: selectedPatient?.id === appointment.id ? "#e8f4ff" : "white", cursor: "pointer" }}>
-                  <strong>Token {appointment.token}</strong> - {appointment.patientName || appointment.name}
-                  <div style={{ color: "#666", fontSize: "14px" }}>{appointment.disease}</div>
-                  <div style={{ color: "#666", fontSize: "14px" }}>Status: {appointment.status || "Waiting"}</div>
-                </button>
-              ))
+              <div className="queue-list">
+                {appointments.map((appointment) => (
+                  <button
+                    key={appointment.id}
+                    onClick={() => selectPatient(appointment)}
+                    className={`queue-item ${selectedPatient?.id === appointment.id ? "selected" : ""}`}
+                    type="button"
+                  >
+                    <strong>Token {appointment.token}</strong>
+                    <span className="queue-item-detail">{appointment.patientName || appointment.name}</span>
+                    <span className="queue-item-detail">{appointment.disease}</span>
+                    <span className="queue-item-detail">Status: {appointment.status || "Waiting"}</span>
+                  </button>
+                ))}
+              </div>
             )}
-          </div>
+          </section>
 
-          <div style={{ background: "white", padding: "20px", borderRadius: "16px", boxShadow: "0 4px 16px rgba(0,0,0,0.06)" }}>
+          <section className="dashboard-panel">
+            <h3 className="subheading">Patient & Prescription Panel</h3>
             {selectedPatient ? (
-              <div>
-                <h3>Patient Details</h3>
-                <p><strong>Name:</strong> {selectedPatient.patientName || selectedPatient.name}</p>
-                <p><strong>Age:</strong> {selectedPatient.age}</p>
-                <p><strong>Disease:</strong> {selectedPatient.disease}</p>
-                <p><strong>Token:</strong> {selectedPatient.token}</p>
-                <p><strong>Patient ID:</strong> {selectedPatient.patientId}</p>
-                <p><strong>Status:</strong> {selectedPatient.status || "Waiting"}</p>
+              <>
+                <div className="info-grid">
+                  <div className="info-card">
+                    <strong>Name</strong>
+                    <p>{selectedPatient.patientName || selectedPatient.name}</p>
+                  </div>
+                  <div className="info-card">
+                    <strong>Age</strong>
+                    <p>{selectedPatient.age}</p>
+                  </div>
+                  <div className="info-card">
+                    <strong>Token</strong>
+                    <p>{selectedPatient.token}</p>
+                  </div>
+                  <div className="info-card">
+                    <strong>Status</strong>
+                    <p>{selectedPatient.status || "Waiting"}</p>
+                  </div>
+                </div>
 
-                <button onClick={markCompleted} style={{ marginTop: "10px", padding: "10px 16px", background: "#4caf50", color: "white", border: "none", borderRadius: "8px", cursor: "pointer" }}>
-                  Mark Completed
-                </button>
+                <div className="form-actions">
+                  <button className="btn-secondary" onClick={markCompleted} type="button">
+                    Mark Completed
+                  </button>
+                </div>
 
-                <div style={{ marginTop: "24px" }}>
+                <div className="order-card">
                   <h4>Previous Prescriptions</h4>
                   {previousPrescriptions.length === 0 ? (
                     <p>No previous prescriptions.</p>
                   ) : (
                     previousPrescriptions.map((prescription) => (
-                      <div key={prescription.id} style={{ background: "#f8fbff", padding: "12px", borderRadius: "10px", marginTop: "10px" }}>
+                      <div key={prescription.id} className="info-card">
                         <p><strong>Medicine:</strong> {prescription.medicine}</p>
                         <p><strong>Dosage:</strong> {prescription.dosage}</p>
                         <p><strong>Notes:</strong> {prescription.notes}</p>
@@ -141,20 +168,42 @@ function DoctorDashboard() {
                   )}
                 </div>
 
-                <div style={{ marginTop: "24px" }}>
+                <div className="order-card">
                   <h4>Create New Prescription</h4>
-                  <input type="text" placeholder="Medicine" value={medicine} onChange={(e) => setMedicine(e.target.value)} style={{ display: "block", marginTop: "10px", padding: "10px", width: "100%", boxSizing: "border-box" }} />
-                  <input type="text" placeholder="Dosage" value={dosage} onChange={(e) => setDosage(e.target.value)} style={{ display: "block", marginTop: "10px", padding: "10px", width: "100%", boxSizing: "border-box" }} />
-                  <textarea placeholder="Doctor Notes" value={notes} onChange={(e) => setNotes(e.target.value)} style={{ display: "block", marginTop: "10px", padding: "10px", width: "100%", boxSizing: "border-box", height: "100px" }} />
-                  <button onClick={savePrescription} style={{ marginTop: "12px", padding: "10px 16px", background: "#1976d2", color: "white", border: "none", borderRadius: "8px", cursor: "pointer" }}>
-                    Save Prescription
-                  </button>
+                  <div className="form-grid">
+                    <input
+                      type="text"
+                      placeholder="Medicine"
+                      value={medicine}
+                      onChange={(e) => setMedicine(e.target.value)}
+                      className="input-field"
+                    />
+                    <input
+                      type="text"
+                      placeholder="Dosage"
+                      value={dosage}
+                      onChange={(e) => setDosage(e.target.value)}
+                      className="input-field"
+                    />
+                    <textarea
+                      placeholder="Doctor Notes"
+                      value={notes}
+                      onChange={(e) => setNotes(e.target.value)}
+                      className="textarea-field"
+                      rows={4}
+                    />
+                  </div>
+                  <div className="form-actions">
+                    <button className="btn-primary" onClick={savePrescription} type="button">
+                      Save Prescription
+                    </button>
+                  </div>
                 </div>
-              </div>
+              </>
             ) : (
-              <p>Select a patient from the queue to see details.</p>
+              <p>Select a patient from the queue to open the prescription panel.</p>
             )}
-          </div>
+          </section>
         </div>
       </div>
     </div>

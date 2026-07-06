@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword
@@ -65,27 +65,58 @@ function Login() {
   };
 
   return (
-    <div style={{ minHeight: "100vh", background: "#f5f9ff", display: "flex", justifyContent: "center", alignItems: "center", fontFamily: "Arial" }}>
-      <div style={{ background: "white", padding: "40px", borderRadius: "16px", boxShadow: "0 8px 24px rgba(0,0,0,0.12)", width: "380px" }}>
-        <h1 style={{ textAlign: "center", color: "#1976d2" }}>Smart OPD</h1>
-        <p style={{ textAlign: "center", color: "#555" }}>{isRegister ? "Create your account" : "Login to continue"}</p>
-
-        <div style={{ display: "flex", justifyContent: "center", gap: "10px", marginBottom: "20px" }}>
-          <button onClick={() => setIsRegister(false)} style={{ padding: "8px 14px", border: "none", borderRadius: "8px", cursor: "pointer", background: !isRegister ? "#1976d2" : "#e3f2fd", color: !isRegister ? "white" : "#1976d2" }}>Login</button>
-          <button onClick={() => setIsRegister(true)} style={{ padding: "8px 14px", border: "none", borderRadius: "8px", cursor: "pointer", background: isRegister ? "#1976d2" : "#e3f2fd", color: isRegister ? "white" : "#1976d2" }}>Sign Up</button>
+    <div className="hero-shell">
+      <div className="page-card">
+        <div className="section-intro">
+          <p className="section-badge">Welcome to Smart OPD</p>
+          <h1 className="section-title">Secure login for every hospital role</h1>
+          <p className="page-subtitle">Choose your user type, then sign in or create an account with a clean experience designed for patients, doctors, pharmacists, and admins.</p>
         </div>
 
-        <input type="email" placeholder="Enter Email" value={email} onChange={(e) => setEmail(e.target.value)} style={{ display: "block", margin: "12px 0", padding: "10px", width: "100%", boxSizing: "border-box" }} />
-        <input type="password" placeholder="Enter Password" value={password} onChange={(e) => setPassword(e.target.value)} style={{ display: "block", margin: "12px 0", padding: "10px", width: "100%", boxSizing: "border-box" }} />
+        <div className="toggle-row">
+          <button
+            type="button"
+            onClick={() => setIsRegister(false)}
+            className={`toggle-pill ${!isRegister ? "active" : ""}`}
+          >
+            Login
+          </button>
+          <button
+            type="button"
+            onClick={() => setIsRegister(true)}
+            className={`toggle-pill ${isRegister ? "active" : ""}`}
+          >
+            Sign Up
+          </button>
+        </div>
 
-        <select value={role} onChange={(e) => setRole(e.target.value)} style={{ display: "block", margin: "12px 0", padding: "10px", width: "100%" }}>
+        <input
+          type="email"
+          placeholder="Enter email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          className="input-field"
+        />
+        <input
+          type="password"
+          placeholder="Enter password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          className="input-field"
+        />
+
+        <select
+          value={role}
+          onChange={(e) => setRole(e.target.value)}
+          className="select-field"
+        >
           <option value="patient">Patient</option>
           <option value="doctor">Doctor</option>
           <option value="pharmacist">Pharmacist</option>
           <option value="admin">Admin</option>
         </select>
 
-        <button onClick={handleAuth} style={{ width: "100%", padding: "12px", backgroundColor: "#1976d2", color: "white", border: "none", borderRadius: "8px", cursor: "pointer", marginTop: "10px" }}>
+        <button onClick={handleAuth} className="btn-primary btn-wide">
           {isRegister ? "Create Account" : "Login"}
         </button>
       </div>

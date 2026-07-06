@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ref, push, get } from "firebase/database";
 import { db, auth } from "../firebase";
@@ -69,19 +69,43 @@ function BookingPage() {
   };
 
   return (
-    <div style={{ fontFamily: "Arial", background: "#f7fbff", minHeight: "100vh" }}>
+    <div className="hero-shell">
       <Navbar title="Book Appointment" />
 
-      <div style={{ padding: "40px", maxWidth: "450px", margin: "0 auto" }}>
-        <div style={{ background: "white", padding: "30px", borderRadius: "16px", boxShadow: "0 8px 24px rgba(0,0,0,0.08)" }}>
-          <h2 style={{ color: "#1976d2" }}>New OPD Booking</h2>
-          <p style={{ color: "#666" }}>Fill in your details to get a token.</p>
+      <div className="page-card page-card-wide">
+        <div className="page-header">
+          <div>
+            <p className="page-subtitle">Reserve your OPD token in a few taps.</p>
+            <h2 className="section-title">New Appointment</h2>
+          </div>
+        </div>
 
-          <input type="text" placeholder="Enter Name" value={name} onChange={(e) => setName(e.target.value)} style={{ display: "block", margin: "12px 0", padding: "10px", width: "100%", boxSizing: "border-box" }} />
-          <input type="number" placeholder="Enter Age" value={age} onChange={(e) => setAge(e.target.value)} style={{ display: "block", margin: "12px 0", padding: "10px", width: "100%", boxSizing: "border-box" }} />
-          <input type="text" placeholder="Enter Disease" value={disease} onChange={(e) => setDisease(e.target.value)} style={{ display: "block", margin: "12px 0", padding: "10px", width: "100%", boxSizing: "border-box" }} />
+        <div className="form-grid">
+          <input
+            type="text"
+            placeholder="Enter name"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            className="input-field"
+          />
+          <input
+            type="number"
+            placeholder="Enter age"
+            value={age}
+            onChange={(e) => setAge(e.target.value)}
+            className="input-field"
+          />
+          <input
+            type="text"
+            placeholder="Enter disease"
+            value={disease}
+            onChange={(e) => setDisease(e.target.value)}
+            className="input-field"
+          />
+        </div>
 
-          <button type="button" onClick={saveAppointment} style={{ width: "100%", padding: "12px", backgroundColor: "#1976d2", color: "white", border: "none", borderRadius: "8px", cursor: "pointer", marginTop: "10px" }}>
+        <div className="form-actions">
+          <button type="button" onClick={saveAppointment} className="btn-primary btn-wide">
             Confirm Booking
           </button>
         </div>
