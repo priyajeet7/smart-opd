@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import { ref, push } from "firebase/database";
 import { db } from "../firebase";
 import Navbar from "../components/Navbar";
